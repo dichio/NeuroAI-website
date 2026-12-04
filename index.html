@@ -255,7 +255,7 @@
         </li>
     </ul>
 
-    <p>Programme coming soon.</p>
+    <p><a href="program/">See the full programme &rarr;</a></p>
 
     <section class="band" aria-labelledby="speakers-title">
         <h2 id="speakers-title">Speakers</h2>
@@ -263,7 +263,7 @@
             <h3 class="session-head"><span class="session-label">Session 1</span><a href="program/#session1">Learning efficiency</a></h3>
             <ul class="speaker-grid">
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="mathis">
                     <summary>
                         <img src="assets/speakers/alexander-mathis.webp" alt="Photo of Alexander Mathis" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Alexander Mathis</span>
@@ -276,7 +276,7 @@
                 </details>
             </li>
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="koppe">
                     <summary>
                         <img src="assets/speakers/georgia-koppe.webp" alt="Photo of Georgia Koppe" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Georgia Koppe</span>
@@ -289,7 +289,7 @@
                 </details>
             </li>
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="chassaing">
                     <summary>
                         <img src="assets/speakers/etienne-chassaing.webp" alt="Photo of Étienne Chassaing" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Étienne Chassaing</span>
@@ -307,7 +307,7 @@
             <h3 class="session-head"><span class="session-label">Session 2</span><a href="program/#session2">Representational efficiency</a></h3>
             <ul class="speaker-grid">
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="gallego">
                     <summary>
                         <img src="assets/speakers/juan-gallego.webp" alt="Photo of Juan Gallego" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Juan Gallego</span>
@@ -320,7 +320,7 @@
                 </details>
             </li>
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="cayco-gajic">
                     <summary>
                         <img src="assets/speakers/alex-cayco-gajic.webp" alt="Photo of Alex Cayco-Gajic" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Alex Cayco-Gajic</span>
@@ -333,7 +333,7 @@
                 </details>
             </li>
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="dascoli">
                     <summary>
                         <img src="assets/speakers/stephane-dascoli.webp" alt="Photo of Stéphane d&#x27;Ascoli" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Stéphane d&#x27;Ascoli</span>
@@ -351,7 +351,7 @@
             <h3 class="session-head"><span class="session-label">Session 3</span><a href="program/#session3">Energy efficiency</a></h3>
             <ul class="speaker-grid">
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="placais">
                     <summary>
                         <img src="assets/speakers/pierre-yves-placais.webp" alt="Photo of Pierre-Yves Plaçais" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Pierre-Yves Plaçais</span>
@@ -364,7 +364,7 @@
                 </details>
             </li>
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="stern">
                     <summary>
                         <img src="assets/speakers/menachem-stern.webp" alt="Photo of Menachem Stern" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Menachem Stern</span>
@@ -377,7 +377,7 @@
                 </details>
             </li>
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="grollier">
                     <summary>
                         <img src="assets/speakers/julie-grollier.webp" alt="Photo of Julie Grollier" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Julie Grollier</span>
@@ -395,7 +395,7 @@
             <h3 class="session-head"><span class="session-label">Session 4</span><a href="program/#session4">Keynote &amp; roundtable</a></h3>
             <ul class="speaker-grid single">
             <li>
-                <details class="speaker-card">
+                <details class="speaker-card" id="brette">
                     <summary>
                         <img src="assets/speakers/romain-brette.webp" alt="Photo of Romain Brette" width="400" height="400" loading="lazy">
                         <span class="speaker-name">Romain Brette</span>
@@ -454,5 +454,17 @@
         &nbsp;|&nbsp; Site based on a <a href="https://github.com/mikepierce/conference-website-template">template</a> by Mike Pierce (GPL-3.0)
     </footer>
 
+    <script>
+        function openSpeakerFromHash() {
+            var id = decodeURIComponent(location.hash.slice(1));
+            var card = id && document.getElementById(id);
+            if (card && card.classList.contains("speaker-card")) {
+                card.open = true;
+                card.scrollIntoView({block: "start"});
+            }
+        }
+        window.addEventListener("load", openSpeakerFromHash);
+        window.addEventListener("hashchange", openSpeakerFromHash);
+    </script>
 </body>
 </html>

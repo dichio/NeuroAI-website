@@ -367,6 +367,7 @@ table:has(td.date){border-top:1px solid var(--rule);}
 td.title, td.title-special{padding-top:1rem; font-size:1.2rem; font-weight:600; line-height:1.35;}
 td.title{color:var(--ink);}
 td.title-special{color:var(--qb-deep);}
+td.moderator{padding:0 0 0.75rem; color:var(--muted); font-size:0.95rem;}
 td.speaker{padding-top:0.2rem; color:var(--ink); font-weight:600;}
 td.abstract{padding:0.15rem 0 1rem; color:var(--muted);}
 
@@ -471,7 +472,7 @@ ul.speaker-grid.single{
 .flyer-button{display:inline-block; padding:0.55rem 1rem; background:var(--qb-deep); color:#fff; font-weight:600; text-decoration:none;}
 .flyer-button:hover{text-decoration:underline;}
 .home .speaker-name{font-weight:600;}
-.speaker-card{background:var(--bg); border-top:3px solid var(--qb-brand);}
+.speaker-card{background:var(--bg); border-top:3px solid var(--qb-brand); scroll-margin-top:1.5rem;}
 .speaker-card summary{
     display:flex;
     flex-direction:column;
