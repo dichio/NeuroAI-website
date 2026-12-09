@@ -404,6 +404,43 @@ ul.speakers{margin:0.5rem 0 0;}
 ul.speakers li{margin-bottom:0.85rem;}
 ul.speakers li.tba{color:var(--muted); font-style:italic;}
 
+/* Talk entries (Programme session rows): speaker first in the brand colour,
+   so the time lines up with it; talk title below; abstract in a native
+   details/summary (collapsed, keyboard accessible). */
+table[id^="session"] tr:has(.talk-speaker) + tr:has(td.date) td{padding-top:0.9rem;}   /* air between talks */
+.talk-speaker{display:block; color:var(--qb-deep); font-weight:700; line-height:1.25;}
+.talk-speaker a{white-space:nowrap;}   /* keeps hyphenated surnames whole */
+.talk-title{display:block; margin-top:0.2rem; color:var(--ink); font-weight:600; line-height:1.35;}
+.talk-tba{display:block; margin-top:0.2rem; color:var(--muted); font-style:italic; font-weight:400;}
+.talk-abstract{margin-top:0.35rem;}
+.talk-abstract summary{
+    display:inline-block;
+    padding:0.2rem 0;
+    color:var(--muted);
+    font-size:0.8rem;
+    font-weight:600;
+    letter-spacing:0.08em;
+    line-height:1.4;
+    text-transform:uppercase;
+    cursor:pointer;
+    list-style:none;
+}
+.talk-abstract summary::-webkit-details-marker{display:none;}
+.talk-abstract summary::after{content:" +"; letter-spacing:0;}
+.talk-abstract[open] summary::after{content:" \2212";}
+.talk-abstract summary:hover{color:var(--qb-deep); text-decoration:underline;}
+.talk-abstract summary:focus-visible{color:var(--qb-deep); outline-offset:3px;}
+.talk-abstract-text{
+    max-width:40rem;
+    padding:0.35rem 0 0.25rem;
+    color:var(--text);
+    font-size:1rem;
+    font-weight:400;
+    line-height:1.6;
+}
+.talk-abstract-text p{margin:0 0 0.75rem;}
+.talk-abstract-text p:last-child{margin-bottom:0;}
+
 /* Speaker entries (Programme session lists): name on its own line in the
    brand colour, affiliation below in muted text. Names never wrap (keeps
    hyphenated surnames such as Cayco-Gajic whole). */
@@ -600,6 +637,12 @@ footer a.sponsor img{height:calc(var(--logo-h, 3rem) * 0.5333);}
 @media (max-width: 40rem){
     td.date{width:6.25rem; padding-right:0.5rem;}
     td.title, td.title-special{font-size:1.1rem;}
+    /* Session rows: time above the talk, so titles and abstracts get the full width. */
+    table[id^="session"] tr:has(td.date) td{display:block; width:auto;}
+    table[id^="session"] tr:has(td.date) td.date{padding-bottom:0;}
+    table[id^="session"] tr:has(td.date) td.title,
+    table[id^="session"] tr:has(.talk-speaker) + tr:has(td.date) td.title{padding-top:0.15rem;}
+    table[id^="session"] td:empty{display:none;}
     .venue-split{grid-template-columns:1fr; gap:0;}
     .venue-photo{margin-top:1.5rem;}
     div.sponsors{gap:1.25rem 2rem;}
@@ -667,6 +710,7 @@ footer a.sponsor img{height:calc(var(--logo-h, 3rem) * 0.5333);}
     td.title, td.title-special{padding-top:2mm; font-size:11.5pt;}
     td.room{font-size:13pt; padding-top:2mm;}
     td.abstract{padding-bottom:2mm;}
+    .talk-abstract{display:none;}
 
     footer{margin-top:8mm; padding:3mm 0 0; background:none; border-top:1pt solid var(--rule); font-size:8.5pt;}
 }
