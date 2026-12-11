@@ -566,6 +566,7 @@ ul.speaker-grid.single{
 
 /* Plenary rows */
 table.plenary{background:var(--bg-tint);}
+table.plenary + table.plenary{margin-top:0.5rem;}   /* same gap as between a session and a break */
 table.plenary td.date{padding-left:calc(4px + clamp(1rem, 3vw, 1.5rem));}   /* lines up with the times inside session blocks */
 table.plenary td:not(.date){padding-right:1rem;}
 table.plenary td{padding-top:0.75rem; padding-bottom:0.75rem; vertical-align:middle;}   /* text centred in the band */
